@@ -1,3 +1,5 @@
+import {processEnv} from 'ServerConfigs/env';
+
 import type {GenerateURL} from '@payloadcms/plugin-seo/types';
 
 /**
@@ -29,8 +31,8 @@ export const generateSeoUrl = <T extends {slug?: string} | undefined>() => {
      */
     const generateURL: GenerateURL<T> = ({doc}) => (
         doc?.slug
-            ? `${process.env.NEXT_PUBLIC_BASE_URL}/${doc.slug}`
-            : process.env.NEXT_PUBLIC_BASE_URL
+            ? `${processEnv.NEXT_PUBLIC_BASE_URL}/${doc.slug}`
+            : processEnv.NEXT_PUBLIC_BASE_URL
     );
 
     return generateURL;

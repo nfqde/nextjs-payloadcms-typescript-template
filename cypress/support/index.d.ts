@@ -1,10 +1,8 @@
-/* eslint-disable no-undef */
 /// <reference types="cypress" />
 
+import type {AnyHook, HookValues, MountHookOptions} from './commands';
 import type {ColorChainers} from '@nfq/colors/cypress';
 import './commands';
-
-type Fn<I, O> = (...input: I) => O;
 
 declare global {
     namespace Cypress {
@@ -16,25 +14,23 @@ declare global {
              */
             getCy(value: string): Chainable<JQuery>;
             /**
-             * Custom command to mount hooks for testing.
+             * Mounts one hook and returns a getter for its values (synchronous, not a command).
              *
-             * @example cy.mountHook(useHook);
+             * @example const counter = cy.mountHook(useCounter);
              */
-            mountHook<T extends (...args: any) => any>(hook: T):
-            Chainable<{
-                MockComponent(props: {children?(data: ReturnType<T>): ReactNode}): ReactElement;
-                values: {current: ReturnType<T> | null};
-            }>;
+            mountHook<T extends AnyHook>(
+                hook: T,
+                options?: MountHookOptions
+            ): () => Chainable<HookValues<ReturnType<T>>>;
             /**
-             * Custom command to mount hooks for testing.
+             * Mounts several interdependent hooks and returns a getter for their values (synchronous, not a command).
              *
-             * @example cy.mountHook(useHook);
+             * @example const hooks = cy.mountHooks([useA, useB]);
              */
-            mountHooks<T extends Fn<any, any>[]>(...args: T):
-            Chainable<{
-                MockComponent(props: {children?(data: ReturnType<T[number]>[]): ReactNode}): ReactElement;
-                values: {current: ReturnType<T[number]>[] | null};
-            }>;
+            mountHooks<T extends AnyHook[]>(
+                hooks: [...T],
+                options?: MountHookOptions
+            ): () => Chainable<HookValues<{[K in keyof T]: T[K] extends AnyHook ? ReturnType<T[K]> : never}>>;
         }
 
         interface Chainer<Subject> extends ColorChainers<Subject> {

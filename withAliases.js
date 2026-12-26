@@ -47,6 +47,10 @@ const aliases = [
         path: './src/server/errors/'
     },
     {
+        alias: 'ClientConfigs',
+        path: './src/client/configs/'
+    },
+    {
         alias: 'Payload',
         path: './src/server/payload/'
     },

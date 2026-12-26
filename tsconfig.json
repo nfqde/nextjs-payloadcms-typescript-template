@@ -29,6 +29,7 @@
             "ApiRoutes/*": ["./src/pages/api/*"],
             "Controllers/*": ["./src/server/controllers/*"],
             "Errors/*": ["./src/server/errors/*"],
+            "ClientConfigs/*": ["./src/client/configs/*"],
             "Payload/*": ["./src/server/payload/*"],
             "ServerConfigs/*": ["./src/server/configs/*"],
             "ServerDomain/*": ["./src/server/domain/*"],

@@ -1,4 +1,3 @@
-/* eslint-disable @stylistic/max-len */
 import type {ReactElement, ReactNode} from 'react';
 
 import type {
@@ -31,6 +30,7 @@ export type WithOptionalChildren<T = Record<string, never>> = T & {children?: Re
 export type WithMultipleChildren<T = Record<string, never>> = T & {children: ReactElement[]};
 export type WithChildren<T = Record<string, never>> = T & {children: ReactNode};
 export type WithChild<T = Record<string, never>> = T & {children: ReactElement};
+// eslint-disable-next-line @stylistic/max-len
 export type WithOnlyTextChild<T = Record<string, never>> = T & {children: (number | string)[] | number[] | string[] | number | string};
 export type WithOptionalOnlyTextChild<T = Record<string, never>> = T & {
     children?: (number | string)[] | number[] | string[] | number | string;

@@ -19,7 +19,6 @@ const ColorGrid = () => {
             <Grid>
                 {baseNames.map((name, index) => (
                     <ColorDisplay key={name}>
-                        { }
                         <Color $color={baseValues[index]} />
                         <Text>{name}</Text>
                     </ColorDisplay>
@@ -30,7 +29,7 @@ const ColorGrid = () => {
 };
 
 const Headline = styled.h1`
-    font-family: ${({theme}) => theme.fonts.Lato};
+    font-family: ${({theme}) => theme.fonts.Paragraph};
     font-size: 2.2rem;
 `;
 
@@ -53,14 +52,18 @@ const ColorDisplay = styled.div`
     width: 100%;
 `;
 
-const Color = styled.div<{$color: string}>`
+interface ColorProps {
+    $color: string;
+}
+
+const Color = styled.div<ColorProps>`
     aspect-ratio: 1 / 1;
     background-color: ${({$color}) => $color};
     width: 100%;
 `;
 
 const Text = styled.span`
-    font-family: ${({theme}) => theme.fonts.Lato};
+    font-family: ${({theme}) => theme.fonts.Paragraph};
     font-size: 1.2rem;
 `;
 

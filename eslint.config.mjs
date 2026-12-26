@@ -5,7 +5,7 @@ import {defineConfig} from 'eslint/config';
 // eslint-disable-next-line import/extensions
 import {withAliasesEslint} from './withAliases.js';
 
-const featureFlags = createFeatureFlags(['@app/features', '@nfq/feature-flags/jsx']);
+const featureFlags = createFeatureFlags(['@app/features', '@app/features/jsx']);
 
 export default defineConfig([
     {

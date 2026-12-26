@@ -1,6 +1,8 @@
 import type {ReactNode} from 'react';
 import {Component} from 'react';
 
+import {SCREEN_BADGE} from '@app/features';
+import {WithFeature} from '@app/features/jsx';
 import {CacheProvider, Global, ThemeProvider} from '@emotion/react';
 import styled from '@emotion/styled';
 import {preloadFonts} from '@nfq/next-fonts';
@@ -15,7 +17,7 @@ import {LayoutTransition} from 'UI/animations/layout';
 import {createEmotionCache} from 'Application/configs/emotionCache';
 import {fontDefinitions, globals, theme} from 'UI/utils/globalStyles';
 
-import type {EmotionCache} from '@emotion/react';
+import type {EmotionCache} from '@emotion/cache';
 import type {FeatureBundle} from 'motion/react';
 import type {AppProps} from 'types/global';
 
@@ -147,7 +149,9 @@ class App extends Component<AppProps<object> & {emotionCache?: EmotionCache}> {
                                 </AnimationWrapper>
                             </AnimatePresence>
                         </LazyMotion>
-                        <ScreenBadge />
+                        <WithFeature feature={SCREEN_BADGE}>
+                            <ScreenBadge />
+                        </WithFeature>
                     </ScreenSizeProvider>
                 </ThemeProvider>
             </CacheProvider>
