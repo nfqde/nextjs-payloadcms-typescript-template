@@ -12,7 +12,8 @@ module.exports = makeConfig(
             '.nyc_output/**',
             'cypress/reports/**'
         ],
-        jsonReporter: {fileName: 'cypress/reports/stryker/mutation.json'}
+        jsonReporter: {fileName: 'cypress/reports/stryker/mutation.json'},
+        timeoutMS: 120000
     },
     {
         extensions: ['ts', 'tsx'],

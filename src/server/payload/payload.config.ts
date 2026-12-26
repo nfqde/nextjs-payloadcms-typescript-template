@@ -7,6 +7,7 @@ import {seoPlugin} from '@payloadcms/plugin-seo';
 import {BoldFeature, ItalicFeature, lexicalEditor, UnderlineFeature} from '@payloadcms/richtext-lexical';
 import {buildConfig} from 'payload';
 import {de} from 'payload/i18n/de';
+import {processEnv} from 'ServerConfigs/env';
 import sharp from 'sharp';
 
 import {AdminUsers} from 'Payload/collections';
@@ -20,8 +21,8 @@ export default buildConfig({
     admin: {
         ...(AUTO_LOGIN ? {
             autoLogin: {
-                email: process.env.PAYLOAD_DEV_USER,
-                password: process.env.PAYLOAD_DEV_PASS,
+                email: processEnv.PAYLOAD_DEV_USER,
+                password: processEnv.PAYLOAD_DEV_PASS,
                 prefillOnly: false
             }
         } : {}),
@@ -55,9 +56,9 @@ export default buildConfig({
         user: AdminUsers.slug
     },
     collections: [AdminUsers],
-    cors: [process.env.NEXT_PUBLIC_BASE_URL],
-    csrf: [process.env.NEXT_PUBLIC_BASE_URL],
-    db: mongooseAdapter({url: process.env.MONGODB_URI}),
+    cors: [processEnv.NEXT_PUBLIC_BASE_URL],
+    csrf: [processEnv.NEXT_PUBLIC_BASE_URL],
+    db: mongooseAdapter({url: processEnv.MONGODB_URI}),
     editor: lexicalEditor({
         /**
          * The `features` method returns an array of editor features that define the available text formatting options.
@@ -86,7 +87,7 @@ export default buildConfig({
             generateURL: generateSeoUrl()
         })
     ],
-    secret: process.env.PAYLOAD_SECRET,
+    secret: processEnv.PAYLOAD_SECRET,
     sharp,
     typescript: {outputFile: resolve(dirname, '../../../types/payload-types.ts')},
     /**
@@ -114,8 +115,8 @@ export default buildConfig({
                 // @ts-expect-error
                 collection: AdminUsers.slug,
                 data: {
-                    email: process.env.PAYLOAD_DEV_USER,
-                    password: process.env.PAYLOAD_DEV_PASS
+                    email: processEnv.PAYLOAD_DEV_USER,
+                    password: processEnv.PAYLOAD_DEV_PASS
                 }
             });
         }

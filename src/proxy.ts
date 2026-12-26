@@ -1,5 +1,7 @@
 import {NextResponse} from 'next/server';
 
+import {processEnv} from 'ServerConfigs/env';
+
 import type {NextRequest} from 'next/server';
 import type {AdminUser} from 'types/payload-types';
 
@@ -29,7 +31,7 @@ export async function proxy(request: NextRequest) {
         const token = request.cookies.get('payload-token');
 
         if (!token?.value) return NextResponse.rewrite(new URL('/not-found', request.url));
-        const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/admin-users/me`, {headers: {Authorization: `JWT ${token.value}`}});
+        const response = await fetch(`${processEnv.NEXT_PUBLIC_BASE_URL}/api/admin-users/me`, {headers: {Authorization: `JWT ${token.value}`}});
 
         try {
             const {user} = await response.json() as {user: AdminUser | null};

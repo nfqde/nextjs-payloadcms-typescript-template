@@ -81,8 +81,6 @@ const preview: Preview = {
     ],
     globalTypes: {
         nfqTheme: {
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-            defaultValue: themes ?? 'light',
             description: 'Global theme for components',
             toolbar: {
                 dynamicTitle: true,
@@ -92,29 +90,35 @@ const preview: Preview = {
             }
         }
     },
+    initialGlobals: {
+        backgrounds: {
+            value: 'none'
+        },
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        nfqTheme: themes ?? 'light'
+    },
     loaders: [mswLoader()],
     parameters: {
         actions: {argTypesRegex: '^on[A-Z].*'},
         backgrounds: {
-            default: 'None',
-            values: [
-                {
-                    name: 'None',
-                    value: 'transparent'
-                },
-                {
+            options: {
+                dark: {
                     name: 'Dark',
                     value: '#000066'
                 },
-                {
+                light: {
                     name: 'Light',
                     value: '#F3F5F6'
                 },
-                {
+                none: {
+                    name: 'None',
+                    value: 'transparent'
+                },
+                white: {
                     name: 'White',
                     value: '#FFFFFF'
                 }
-            ]
+            }
         },
         controls: {
             matchers: {

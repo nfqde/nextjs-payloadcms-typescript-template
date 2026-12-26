@@ -22,8 +22,8 @@
     "*out*",
     "*node_modules*"
   ],
-    "horusecCliHeaders": {},
-    "horusecCliMonitorRetryInSeconds": 15,
+  "horusecCliHorusecApiUri": "https://security-dashboard.nfq.local/",
+  "horusecCliRepositoryAuthorization": "84562145-3254-1245-2584-125423654879",
   "horusecCliFilterPath": "./src",
   "horusecCliHeaders": {},
   "horusecCliMonitorRetryInSeconds": 15,

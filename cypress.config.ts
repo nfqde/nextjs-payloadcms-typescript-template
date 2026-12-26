@@ -6,6 +6,8 @@ import resetDB from './cypress/tasks/resetDB';
 import seedDB from './cypress/tasks/seedDB';
 import {addAliases} from './withAliases';
 
+import type {Configuration} from 'webpack';
+
 const {combinedEnv} = loadEnvConfig(process.cwd());
 
 export default defineConfig({
@@ -19,7 +21,7 @@ export default defineConfig({
              * @returns The webpack configuration object.
              */
             webpackConfig() {
-                const config = {};
+                const config: Configuration & {devServer: {allowedHosts: 'all'}} = {devServer: {allowedHosts: 'all'}};
 
                 addAliases(config);
 

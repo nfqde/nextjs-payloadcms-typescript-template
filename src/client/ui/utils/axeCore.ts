@@ -1,5 +1,7 @@
 import type React from 'react';
 
+import {AXE_CORE} from '@app/features';
+
 /**
  * The `reportAccessibility` function is designed to perform accessibility reporting using the Axe-Core library for the given React Application when in a non-production environment.
  * It dynamically imports the necessary libraries and performs the accessibility check, allowing developers to identify and address accessibility issues during the development phase.
@@ -15,7 +17,7 @@ import type React from 'react';
  * ```
  */
 export const reportAccessibility = async (App: typeof React, config?: Record<string, unknown>): Promise<void> => {
-    if (typeof window !== 'undefined' && process.env.NODE_ENV !== 'production') {
+    if (typeof window !== 'undefined' && AXE_CORE) {
         const axe = await import(
             /* webpackChunkName: "axe-core" */
             '@axe-core/react'

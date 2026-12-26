@@ -1,4 +1,6 @@
 module.exports = {
     AUTO_LOGIN: false,
-    COVERAGE: false
+    AXE_CORE: false,
+    COVERAGE: false,
+    SCREEN_BADGE: false
 };

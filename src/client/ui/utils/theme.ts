@@ -10,7 +10,7 @@ export const BaseColors = {
 } as const;
 
 export const DerivedColors = {
-    /** Darker Page background color. ![#FDFDFD](https://via.placeholder.com/12/FDFDFD/FDFDFD.png) `#FDFDFD`. */
+    /** Darker Page background color. ![#DEDEDE](https://via.placeholder.com/12/DEDEDE/DEDEDE.png) `#DEDEDE`. */
     darkerPageColor: darken(BaseColors.pageBackground, 10)
 } as const;
 

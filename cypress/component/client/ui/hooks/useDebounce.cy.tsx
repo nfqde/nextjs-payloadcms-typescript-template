@@ -10,36 +10,28 @@ describe('useDebounce Hook', () => {
     it('gives an function back', () => {
         const func = cy.spy().as('debouncedFunction');
         const timeout = 500;
+        const debounced = cy.mountHook(() => useDebounce(func, timeout));
 
-        cy.mountHook(() => useDebounce(func, timeout)).then(({MockComponent, values}) => {
-            cy.wrap(values).as('values');
-
-            cy.mount(<MockComponent />);
-        }).then(() => {
-            cy.get('@values').its('current').should('be.a', 'function');
-        });
+        debounced().its('current').should('be.a', 'function');
     });
 
     it('delays the execution of the passed function by the specified timeout', () => {
         const func = cy.spy().as('debouncedFunction');
         const timeout = 500;
 
-        cy.mountHook(() => useDebounce(func, timeout)).then(({MockComponent, values}) => {
-            cy.wrap(values).as('values');
+        cy.clock(0, ['setTimeout', 'clearTimeout']);
 
-            cy.mount(<MockComponent />);
-        }).then(() => {
-            cy.get('@values').invoke('current');
-            cy.get('@values').invoke('current');
-            cy.get('@values').invoke('current');
-        }).then(() => {
-            cy.get('@debouncedFunction').should('not.have.been.called');
+        const debounced = cy.mountHook(() => useDebounce(func, timeout));
 
-            // eslint-disable-next-line promise/no-nesting
-            cy.wait(timeout).then(() => {
-                cy.get('@debouncedFunction').should('have.been.calledOnce');
-            });
-        });
+        debounced().invoke('current');
+        debounced().invoke('current');
+        debounced().invoke('current');
+
+        cy.tick(timeout - 1);
+        cy.get('@debouncedFunction').should('not.have.been.called');
+
+        cy.tick(1);
+        cy.get('@debouncedFunction').should('have.been.calledOnce');
     });
 
     it('calls the updated function after rerendering', () => {
@@ -49,31 +41,27 @@ describe('useDebounce Hook', () => {
 
         cy.clock(0, ['setTimeout', 'clearTimeout']);
 
-        cy.mountHooks(
+        const hooks = cy.mountHooks([
             () => useDebounce(func, timeout),
             () => useReducer((renderCount: number) => renderCount + 1, 0)
-        ).then(({MockComponent, values}) => {
-            cy.wrap(values).as('values');
+        ]);
 
-            cy.mount(<MockComponent />);
-        }).then(() => {
-            cy.get('@values').its('current.1.1').then((rerender: () => void) => {
-                func = updatedFunc;
+        hooks().its('current').its('1').its('1').then(rerender => {
+            func = updatedFunc;
 
-                rerender();
-            });
-        }).then(() => {
-            cy.get('@values').its('current.1.0').should('equal', 1);
-            cy.get('@values').its('current.0').invoke('call', null);
-        }).then(() => {
-            cy.get('@debouncedFunction').should('not.have.been.called');
-            cy.get('@updatedDebouncedFunction').should('not.have.been.called');
-
-            cy.tick(timeout);
-
-            cy.get('@updatedDebouncedFunction').should('have.been.calledOnce');
-            cy.get('@debouncedFunction').should('not.have.been.called');
+            rerender();
         });
+
+        hooks().its('current').its('1').its('0').should('equal', 1);
+        hooks().its('current').its('0').invoke('call', null);
+
+        cy.get('@debouncedFunction').should('not.have.been.called');
+        cy.get('@updatedDebouncedFunction').should('not.have.been.called');
+
+        cy.tick(timeout);
+
+        cy.get('@updatedDebouncedFunction').should('have.been.calledOnce');
+        cy.get('@debouncedFunction').should('not.have.been.called');
     });
 
     it('uses the updated timeout after rerendering', () => {
@@ -83,30 +71,24 @@ describe('useDebounce Hook', () => {
 
         cy.clock(0, ['setTimeout', 'clearTimeout']);
 
-        cy.mountHooks(
+        const hooks = cy.mountHooks([
             () => useDebounce(func, timeout),
             () => useReducer((renderCount: number) => renderCount + 1, 0)
-        ).then(({MockComponent, values}) => {
-            cy.wrap(values).as('values');
+        ]);
 
-            cy.mount(<MockComponent />);
-        }).then(() => {
-            cy.get('@values').its('current.1.1').then((rerender: () => void) => {
-                timeout = updatedTimeout;
+        hooks().its('current').its('1').its('1').then(rerender => {
+            timeout = updatedTimeout;
 
-                rerender();
-            });
-        }).then(() => {
-            cy.get('@values').its('current.1.0').should('equal', 1);
-            cy.get('@values').its('current.0').invoke('call', null);
-        }).then(() => {
-            cy.tick(updatedTimeout - 1);
-
-            cy.get('@debouncedFunction').should('not.have.been.called');
-
-            cy.tick(1);
-
-            cy.get('@debouncedFunction').should('have.been.calledOnce');
+            rerender();
         });
+
+        hooks().its('current').its('1').its('0').should('equal', 1);
+        hooks().its('current').its('0').invoke('call', null);
+
+        cy.tick(updatedTimeout - 1);
+        cy.get('@debouncedFunction').should('not.have.been.called');
+
+        cy.tick(1);
+        cy.get('@debouncedFunction').should('have.been.calledOnce');
     });
 });
